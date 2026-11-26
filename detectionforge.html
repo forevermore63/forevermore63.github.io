@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DetectionForge | Mould & Detection Awareness Academy | Sausage Therapy</title>
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; background: #fdf6e3; margin: 0; color: #2d5016; }
+    .hero { background: linear-gradient(135deg, #c45c26 0%, #d4a017 50%, #2d5016 100%); color: white; padding: 4rem 1rem; text-align: center; }
+    .container { max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    .card { background: white; border-radius: 1rem; padding: 1.5rem; margin: 1rem 0; box-shadow: 0 4px 12px rgba(196,92,38,0.1); }
+    button, .btn { background: #c45c26; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 999px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; }
+    input, select { width: 100%; padding: 0.75rem; margin: 0.5rem 0; border-radius: 0.5rem; border: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <p>Brand new — 27 November 2026</p>
+    <h1>DetectionForge</h1>
+    <p>The academy that unlocks the pack’s hidden gift. Learn the systems behind the dachshunds who point to mould, microbial mass and invisible loads. Lifetime from $297. $80+ to dog welfare.</p>
+  </div>
+  <div class="container">
+    <div class="card">
+      <h3>Lifetime Academy · $297</h3>
+      <p>Full modules on Invisible Load Foundations, Room Assessment, Pack Signalling, Integration into Therapy. Instant access path. Certificate.</p>
+    </div>
+    <div class="card">
+      <h3>Monthly Awareness · $29</h3>
+      <p>Ongoing drops + community. $8 monthly to dogs.</p>
+    </div>
+    <form id="form" class="card">
+      <h2>Claim DetectionForge</h2>
+      <input id="name" placeholder="Your name" required>
+      <input id="email" type="email" placeholder="Email for access" required>
+      <select id="tier">
+        <option value="lifetime">Lifetime · $297</option>
+        <option value="monthly">Monthly · $29</option>
+      </select>
+      <button type="submit">Enter DetectionForge</button>
+    </form>
+    <div id="success" class="card" style="display:none; text-align:center;">
+      <p style="font-size:3rem;">🔍</p>
+      <h2>DetectionForge is open</h2>
+      <p>Your access path arrives within the hour. The invisible becomes visible.</p>
+      <a href="/" class="btn">Back to Origin</a>
+    </div>
+  </div>
+  <script>
+    document.getElementById('form').onsubmit = (e) => {
+      e.preventDefault();
+      const held = JSON.parse(localStorage.getItem('st-detectionforge') || '[]');
+      held.push({ name: document.getElementById('name').value, email: document.getElementById('email').value, tier: document.getElementById('tier').value, at: new Date().toISOString() });
+      localStorage.setItem('st-detectionforge', JSON.stringify(held));
+      document.getElementById('form').style.display = 'none';
+      document.getElementById('success').style.display = 'block';
+    };
+  </script>
+</body>
+</html>
