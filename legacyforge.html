@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LegacyForge | Long-Term Sponsorship | Sausage Therapy</title>
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; background: #fdf6e3; margin: 0; color: #2d5016; }
+    .hero { background: linear-gradient(135deg, #c45c26 0%, #d4a017 50%, #2d5016 100%); color: white; padding: 4rem 1rem; text-align: center; }
+    .container { max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    .card { background: white; border-radius: 1rem; padding: 1.5rem; margin: 1rem 0; box-shadow: 0 4px 12px rgba(196,92,38,0.1); }
+    button, .btn { background: #c45c26; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 999px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; }
+    input, select { width: 100%; padding: 0.75rem; margin: 0.5rem 0; border-radius: 0.5rem; border: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <p>Brand new — 27 November 2026</p>
+    <h1>LegacyForge</h1>
+    <p>High-ticket multi-year sponsorships and permanent giving that fund free places, dog welfare and Forevermore Farm forever. From $997.</p>
+  </div>
+  <div class="container">
+    <div class="card"><h3>Patron Circle · $997</h3><p>One-year sponsorship of 10 free sessions + named impact.</p></div>
+    <div class="card"><h3>Legacy Steward · $4,997</h3><p>Multi-year land + free places. Recognition and direct updates.</p></div>
+    <div class="card"><h3>Empire Founder · $14,997+</h3><p>Permanent legacy naming. Bespoke.</p></div>
+    <form id="form" class="card">
+      <h2>Claim LegacyForge</h2>
+      <input id="name" placeholder="Your name" required>
+      <input id="email" type="email" placeholder="Email for reports" required>
+      <select id="tier">
+        <option value="patron">Patron · $997</option>
+        <option value="steward">Steward · $4,997</option>
+        <option value="founder">Founder · $14,997+</option>
+      </select>
+      <button type="submit">Forge the Legacy</button>
+    </form>
+    <div id="success" class="card" style="display:none; text-align:center;">
+      <p style="font-size:3rem;">🏛️</p>
+      <h2>Legacy is forged</h2>
+      <p>Your place is held. Next steps arrive within the hour.</p>
+      <a href="/" class="btn">Back to Origin</a>
+    </div>
+  </div>
+  <script>
+    document.getElementById('form').onsubmit = (e) => {
+      e.preventDefault();
+      const held = JSON.parse(localStorage.getItem('st-legacyforge') || '[]');
+      held.push({ name: document.getElementById('name').value, email: document.getElementById('email').value, tier: document.getElementById('tier').value, at: new Date().toISOString() });
+      localStorage.setItem('st-legacyforge', JSON.stringify(held));
+      document.getElementById('form').style.display = 'none';
+      document.getElementById('success').style.display = 'block';
+    };
+  </script>
+</body>
+</html>
